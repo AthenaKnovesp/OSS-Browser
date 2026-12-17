@@ -2,7 +2,9 @@
 
 [简体中文](README.md) · English
 
-OSS Browser is a Windows x64 desktop client for S3-compatible object storage. Switch between storage connections, browse buckets and objects, upload files or folders, and manage transfers from the task panel at the bottom of the window.
+[Download and install](#download-and-install) · [First run](#first-run) · [Features](#features) · [Compatibility and testing](#compatibility-and-testing) · [Development and releases](#development-and-releases)
+
+OSS Browser is a Windows x64 desktop client for S3-compatible object storage. Connect to your storage service to browse buckets and objects in a folder-style view, upload entire directories, and track, cancel, or retry transfers from the task panel.
 
 ## Download and install
 
@@ -16,23 +18,43 @@ OSS Browser is a Windows x64 desktop client for S3-compatible object storage. Sw
 
 Both editions require Microsoft Edge WebView2 Runtime. Install it separately if it is missing. The current release binaries are unsigned. The portable edition stores configuration and logs in the current Windows user's application data directory.
 
-## Features
-
-- **Connections**. Save multiple S3-compatible connections with custom endpoints, regions, path-style addressing, and default buckets. Windows DPAPI protects saved credentials under the current user's account.
-- **Object browsing**. Browse paginated object listings, search for objects, view metadata, and generate presigned URLs that expire after one hour.
-- **File and folder management**. Upload files or entire folders, download objects, create folders, and copy, move, rename, or delete objects. Uploads support empty folders and object keys containing Chinese or other special characters.
-- **Transfers**. Upload large files in parts and download them using range requests. The task panel shows progress, parts, elapsed time, and errors. Cancel transfers or retry failed tasks. If a destination already exists, choose to overwrite, skip, or rename automatically.
-- **Interface and diagnostics**. Switch between Simplified Chinese and English, inspect logs and diagnostic information, and use a single running instance of the app.
-
-## Quick start
+### First run
 
 1. Create a connection and enter the endpoint, region, access key ID, and secret access key supplied by your storage provider. Enable path-style addressing if your provider requires it.
 2. Connect, select a bucket, and open a folder or search for an object.
 3. Use the toolbar or context menu to manage objects. Follow transfers in the task panel at the bottom of the window.
 
-In Settings, you can change the interface language, download folder, concurrency, part size, and retry count. S3-compatible services can behave differently. When connecting to a provider for the first time, try uploads, downloads, copies, and deletions in a test bucket.
+## Features
 
-## Run from source
+### Connections and objects
+
+- Save multiple connections, each with its own endpoint, region, path-style addressing, and default bucket. Windows DPAPI protects saved credentials under the current user's account.
+- Browse paginated object listings, search for objects, view metadata, or create presigned URLs that expire after one hour.
+
+### Files and transfers
+
+- Upload files or entire folders, download objects, create folders, and copy, move, rename, or delete objects. Uploads support empty folders. Object keys can include Chinese or other special characters.
+- Large files use multipart uploads and ranged downloads. The task panel shows progress, parts, elapsed time, and errors. You can cancel a task or retry a failed one.
+- If a destination already exists, choose to overwrite, skip, or rename automatically.
+
+### Settings and diagnostics
+
+- Switch between Simplified Chinese and English, and set the download folder, concurrency, part size, and retry count.
+- View logs and diagnostic information. The app runs as a single instance.
+
+## Compatibility and testing
+
+| Area | Verified behavior and limitations |
+| --- | --- |
+| SeaweedFS 4.54 | Testing covered uploads and downloads of small files and a 101 MiB file, object keys with special characters, same-name file and folder handling, and finalizing downloads. |
+| Empty folder copies | SeaweedFS 4.54 has a CopyObject limitation involving newly created empty folders. The folder merge test used a destination folder created in advance. |
+| Other S3-compatible services | When connecting for the first time, try uploads, downloads, copies, and deletions in a test bucket. |
+
+The [release notes](https://github.com/AthenaKnovesp/OSS-Browser/releases/latest) summarize the checks run for the release build.
+
+## Development and releases
+
+### Run from source
 
 You need Windows x64, Node.js 24 and npm, the stable Rust MSVC toolchain (1.94.1 or later), Visual Studio C++ Build Tools, the Windows SDK, and WebView2 Runtime.
 
